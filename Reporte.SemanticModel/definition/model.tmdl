@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Calendar","Customer","Product","Sales","Territories"]
+annotation PBI_QueryOrder = ["Calendar","Customer","Product","Sales","Territories","Medidas"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -25,6 +25,7 @@ ref table Sales
 ref table LocalDateTable_10f530c6-3940-4e9b-8642-819a889c8a25
 ref table LocalDateTable_31bb12b0-f0c3-4771-9a1b-59020da650bb
 ref table Territories
+ref table Medidas
 
 ref cultureInfo es-ES
 
