@@ -1,0 +1,161 @@
+table Calendar
+	lineageTag: c24c4ad9-633a-4ee9-8116-4e4ef700ee17
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ebfceb30-6fdc-4f86-8d28-1d32c627c077
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variación
+			isDefault
+			relationship: f45909f0-f58f-491a-bcba-bf50fb4d76c6
+			defaultHierarchy: LocalDateTable_882d94e1-e7fb-4318-9a7a-0ad2be4f940e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d59a27c-91f9-4467-8605-63ae2d2168c0
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Day
+		dataType: string
+		lineageTag: ec24b622-7752-41ec-b1db-b9d56d63ae12
+		summarizeBy: none
+		sourceColumn: Week_Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Day_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: 17894967-9c0f-47d5-9bd6-a1dd03f5e7c9
+		summarizeBy: sum
+		sourceColumn: Week_Day_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: c14bdd3d-89bd-4057-91a1-b94932874616
+		summarizeBy: sum
+		sourceColumn: Month_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: b6468999-7748-452c-bbc2-a51e5c662757
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month_Short
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f1b3776-d861-4804-b42a-909cb0336f8f
+		summarizeBy: none
+		sourceColumn: Year_Month_Short
+
+		variation Variación
+			isDefault
+			relationship: a565f6ca-0145-4905-9343-e2f201187848
+			defaultHierarchy: LocalDateTable_251b3869-c5df-4293-bca8-98b327330787.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc65aa1-a409-431a-9b54-bbdd78c9b04e
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: cb667d95-30f0-4ed0-9759-5ada6e0cc16d
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: fac24919-635c-43e6-8738-bec0c0494480
+		summarizeBy: sum
+		sourceColumn: Quarter_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semester
+		dataType: string
+		lineageTag: a648daac-7b89-4efd-bbb3-e7f7a78bccb9
+		summarizeBy: none
+		sourceColumn: Semester
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semester_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: d1898857-000b-4b72-b4a0-77cd63e58a51
+		summarizeBy: sum
+		sourceColumn: Semester_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f8b8560-fbfb-493a-bcea-22da88d2c044
+		summarizeBy: count
+		sourceColumn: Date_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Year_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ccf0d65-8625-43b6-956c-d89b0ba50a66
+		summarizeBy: sum
+		sourceColumn: Month_Year_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Quarter_Num
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bb3ba75-b5ca-4d42-b061-3dc434fcf429
+		summarizeBy: sum
+		sourceColumn: Year_Quarter_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Cursos\Curso Power BI BMNS\AdventureWorks.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Calendar", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"Date", type date}, {"Day", Int64.Type}, {"Week_Day", type text}, {"Week_Day_Num", Int64.Type}, {"Month_Num", Int64.Type}, {"Month", type text}, {"Year_Month_Short", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Quarter_Num", Int64.Type}, {"Semester", type text}, {"Semester_Num", Int64.Type}, {"Date_Key", Int64.Type}, {"Month_Year_Num", Int64.Type}, {"Year_Quarter_Num", Int64.Type}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

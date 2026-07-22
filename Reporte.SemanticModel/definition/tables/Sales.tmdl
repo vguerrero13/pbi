@@ -1,0 +1,150 @@
+table Sales
+	lineageTag: a89cfd63-9005-4d4f-8487-477c5184f550
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b418c43-17be-453e-aa79-b11637b0c414
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68fe3de9-09d2-46c4-8d3d-ce124d57e3b7
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variación
+			isDefault
+			relationship: 8b6fddbc-5d37-41fb-92a1-12aadf742ae1
+			defaultHierarchy: LocalDateTable_10f530c6-3940-4e9b-8642-819a889c8a25.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4b588078-32c4-434b-acc4-e3d7b3f71721
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		variation Variación
+			isDefault
+			relationship: 27351771-3cfe-409b-861a-7231f15eaaed
+			defaultHierarchy: LocalDateTable_31bb12b0-f0c3-4771-9a1b-59020da650bb.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cad3869-cf8f-4dee-a741-9903fcf11d76
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6759986d-0f01-4f72-af6a-e1e7cf6361ef
+		summarizeBy: count
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 75d8c2f5-b5fb-4591-8544-3d5bd05746f4
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderNumber
+		dataType: string
+		lineageTag: 2ec425fb-f2dc-4275-9040-e4d3151664d6
+		summarizeBy: none
+		sourceColumn: SalesOrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: dd4f714a-b92a-402a-80f6-c86f099e5629
+		summarizeBy: sum
+		sourceColumn: SalesOrderLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQuantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 78ae28f5-33dd-4174-bc39-74380ba2df29
+		summarizeBy: sum
+		sourceColumn: OrderQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 5e314dcf-eba6-4c03-86c7-43fdef2a51d3
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalProductCost
+		dataType: double
+		lineageTag: 4d9f3ff5-0290-4bd1-a3da-dd3de1bec134
+		summarizeBy: sum
+		sourceColumn: TotalProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesAmount
+		dataType: double
+		lineageTag: 564424e9-3b12-4f17-a82d-3e606096484a
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TaxAmt
+		dataType: double
+		lineageTag: d4aa13b7-8b1e-4580-b44e-1d8b52ef3640
+		summarizeBy: sum
+		sourceColumn: TaxAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Cursos\Curso Power BI BMNS\AdventureWorks.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Sales", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"ProductKey", Int64.Type}, {"OrderDate", type date}, {"ShipDate", type date}, {"CustomerKey", Int64.Type}, {"PromotionKey", Int64.Type}, {"SalesTerritoryKey", Int64.Type}, {"SalesOrderNumber", type text}, {"SalesOrderLineNumber", Int64.Type}, {"OrderQuantity", Int64.Type}, {"UnitPrice", type number}, {"TotalProductCost", type number}, {"SalesAmount", type number}, {"TaxAmt", type number}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

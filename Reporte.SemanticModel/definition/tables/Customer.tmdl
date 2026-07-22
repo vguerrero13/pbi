@@ -1,0 +1,206 @@
+table Customer
+	lineageTag: 067cffc0-5cf3-4ddf-8ff3-1e91c500ae6e
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 16baceb9-2ef6-407c-ae76-89ad9537b6b7
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 7e0ad9f5-e18f-4d01-b5c6-c8eb83e11781
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 776e2c6f-0893-4c6f-b0d8-ce68e3ca2456
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: 6a0024b7-9736-4c26-b5d7-beb840d6da3a
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0e667f1-1fa1-4614-ac11-203937ce1cac
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variación
+			isDefault
+			relationship: c393be6c-4252-4131-9fb2-b829355b9c4c
+			defaultHierarchy: LocalDateTable_8bfc8d9a-86e9-4282-86f9-c589b741d813.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 266b24db-6795-48c1-80ea-96d469aa5b90
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: b40f65d9-781c-4c66-b982-c75c0712d294
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b811ea0-9700-4933-bcb4-ce2a7b7fb9dd
+		summarizeBy: sum
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: e0ee68f1-8235-4da9-90cf-f9c00a53d0a5
+		summarizeBy: sum
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberChildrenAtHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 28839773-3529-4520-86df-db5326348576
+		summarizeBy: sum
+		sourceColumn: NumberChildrenAtHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: string
+		lineageTag: 4eb807a0-1ddd-4354-9808-5e26bdbbee78
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 842b96a3-ceb8-4c37-bd84-0e0fa0620510
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HouseOwnerFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: d5c8d972-eb0d-435b-9e1a-f5d5a34df180
+		summarizeBy: sum
+		sourceColumn: HouseOwnerFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberCarsOwned
+		dataType: int64
+		formatString: 0
+		lineageTag: 31619ca9-4b72-4cb8-af00-6d394287f43b
+		summarizeBy: sum
+		sourceColumn: NumberCarsOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column AddressLine1
+		dataType: string
+		lineageTag: ed15498c-9f54-4bde-8592-959d7d57774c
+		summarizeBy: none
+		sourceColumn: AddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateFirstPurchase
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e985431f-c1ea-4602-b656-b1a4fb158573
+		summarizeBy: none
+		sourceColumn: DateFirstPurchase
+
+		variation Variación
+			isDefault
+			relationship: 73ba8088-eb5e-4282-b04b-580b898898ac
+			defaultHierarchy: LocalDateTable_d9f061b0-b544-439c-b16d-53ac3ed3f9ab.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CommuteDistance
+		dataType: string
+		lineageTag: c6f398eb-422b-42d9-b324-37b712369d8f
+		summarizeBy: none
+		sourceColumn: CommuteDistance
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCity
+		dataType: string
+		lineageTag: e1504c26-d019-45c7-85a9-c074ac5471e4
+		summarizeBy: none
+		sourceColumn: CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerStateCode
+		dataType: string
+		lineageTag: f7a13c5f-3a12-4394-aeff-91e8736cdb7b
+		summarizeBy: none
+		sourceColumn: CustomerStateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerState
+		dataType: string
+		lineageTag: 23f0da92-55e4-4e35-b635-e2872608be17
+		summarizeBy: none
+		sourceColumn: CustomerState
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCountry
+		dataType: string
+		lineageTag: 1a3b490d-2c89-41bb-b427-1dbe4bafb13e
+		summarizeBy: none
+		sourceColumn: CustomerCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Cursos\Curso Power BI BMNS\AdventureWorks.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Customer", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"CustomerKey", Int64.Type}, {"FirstName", type text}, {"LastName", type text}, {"FullName", type text}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Gender", type text}, {"YearlyIncome", Int64.Type}, {"TotalChildren", Int64.Type}, {"NumberChildrenAtHome", Int64.Type}, {"Education", type text}, {"Occupation", type text}, {"HouseOwnerFlag", Int64.Type}, {"NumberCarsOwned", Int64.Type}, {"AddressLine1", type text}, {"DateFirstPurchase", type date}, {"CommuteDistance", type text}, {"CustomerCity", type text}, {"CustomerStateCode", type text}, {"CustomerState", type text}, {"CustomerCountry", type text}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+

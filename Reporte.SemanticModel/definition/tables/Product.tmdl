@@ -1,0 +1,130 @@
+table Product
+	lineageTag: d71b2390-7de6-4b96-81e2-5d784c9c8dc9
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 7926a69c-1137-4374-a02c-c494d541a808
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 07b237ca-c9c0-4def-989a-969c63dbda2e
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategory
+		dataType: string
+		lineageTag: c0948f11-3030-4806-bb72-8d39f86c5e13
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: c3af8b58-05db-4e73-b320-aaf4d9bca6a0
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: string
+		lineageTag: 559bd4b1-4210-44be-91f6-793f86d942fd
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 288a8ef2-b60c-41cf-a458-0ebc880e294b
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: string
+		lineageTag: da15ea98-3adb-44d2-804b-9a3911083e90
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToManufacture
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ea89e8f-1736-4506-8e52-cd27361dcbdb
+		summarizeBy: sum
+		sourceColumn: DaysToManufacture
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductLine
+		dataType: string
+		lineageTag: 364b5769-9503-4d02-969a-9bf9c9f29b2a
+		summarizeBy: none
+		sourceColumn: ProductLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: 5b67dbec-626a-4b71-8bff-817aff60334e
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Photo
+		dataType: string
+		lineageTag: c74f5879-dc99-4051-bfd7-40a354488c34
+		summarizeBy: none
+		sourceColumn: Photo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		lineageTag: 1f040b53-5046-41d9-9c31-60a2178dd5f0
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73b48c60-98b1-4b04-b9d8-a90fffbb610f
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variación
+			isDefault
+			relationship: 89f04cc6-f06f-45ec-8479-2961ef95882c
+			defaultHierarchy: LocalDateTable_bf4e58c9-1326-419c-ae02-a48127dab655.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				  Origen = Excel.Workbook(File.Contents("C:\Cursos\Curso Power BI BMNS\AdventureWorks.xlsx"), null, true),
+				  #"Navegación 1" = Origen{[Item = "Product", Kind = "Sheet"]}[Data],
+				  #"Encabezados promovidos" = Table.PromoteHeaders(#"Navegación 1", [PromoteAllScalars = true]),
+				  #"Tipo de columna cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"ProductKey", Int64.Type}, {"ProductName", type text}, {"SubCategory", type text}, {"Category", type text}, {"Color", type text}, {"DaysToManufacture", Int64.Type}, {"ProductLine", type text}, {"ModelName", type text}, {"ProductDescription", type text}, {"StartDate", type date}}, "es")
+				in
+				  #"Tipo de columna cambiado"
+
+	annotation PBI_ResultType = Table
+
