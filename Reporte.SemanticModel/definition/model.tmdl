@@ -10,7 +10,7 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_QueryOrder = ["Calendar","Customer","Product","Sales","Territories","Medidas"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","WebModelingEdit","DaxQueryView_Desktop"]
 
 ref table Calendar
 ref table DateTableTemplate_6e7d68f2-9ca5-415a-a160-c6e70271441b
