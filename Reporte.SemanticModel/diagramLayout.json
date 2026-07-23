@@ -4,17 +4,17 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 23,
+        "x": 436,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 856.63088471965034,
-            "y": 349.23180195245357
+            "x": 0,
+            "y": 0
           },
-          "nodeIndex": "Calendar",
-          "nodeLineageTag": "c24c4ad9-633a-4ee9-8116-4e4ef700ee17",
+          "nodeIndex": "Dim_Calendario",
+          "nodeLineageTag": "556ff47b-a482-4d06-b8b2-d8f398dbda03",
           "size": {
             "height": 300,
             "width": 234
@@ -23,50 +23,11 @@
         },
         {
           "location": {
-            "x": 622.63088471965034,
-            "y": 648.46360390490713
+            "x": 284,
+            "y": 38
           },
-          "nodeIndex": "Customer",
-          "nodeLineageTag": "067cffc0-5cf3-4ddf-8ff3-1e91c500ae6e",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 455.76464982287291,
-            "y": -50
-          },
-          "nodeIndex": "Product",
-          "nodeLineageTag": "d71b2390-7de6-4b96-81e2-5d784c9c8dc9",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 335.65368673700027,
-            "y": 303.70507901698193
-          },
-          "nodeIndex": "Sales",
-          "nodeLineageTag": "a89cfd63-9005-4d4f-8487-477c5184f550",
-          "size": {
-            "height": 300,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 50,
-            "y": 144.63005268311326
-          },
-          "nodeIndex": "Territories",
-          "nodeLineageTag": "b6ba21c7-bf0c-44f2-8408-201a3c7fe000",
+          "nodeIndex": "Dim_Cliente",
+          "nodeLineageTag": "f840cceb-038a-4843-b9aa-69e3bb30b2bf",
           "size": {
             "height": 224,
             "width": 234
@@ -75,11 +36,37 @@
         },
         {
           "location": {
-            "x": 1090.6308847196503,
-            "y": 447.23180195245357
+            "x": 568,
+            "y": 2
+          },
+          "nodeIndex": "Dim_Producto",
+          "nodeLineageTag": "3ffa87f5-6711-49dc-91bb-e086595fcbc0",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 0
+          },
+          "nodeIndex": "Fact_Ventas",
+          "nodeLineageTag": "316ea7e5-708f-4d03-92a9-822093e442da",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 98
           },
           "nodeIndex": "Medidas",
-          "nodeLineageTag": "c67c2ec8-a4c0-4b1f-a562-0fb8de8b914b",
+          "nodeLineageTag": "0c589904-473a-4abd-a340-acf2ca2bc614",
           "size": {
             "height": 104,
             "width": 234

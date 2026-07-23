@@ -1,0 +1,114 @@
+table Fact_Ventas
+	lineageTag: 316ea7e5-708f-4d03-92a9-822093e442da
+
+	column ID_Transaccion
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a1bcbc25-a23b-49fb-9014-76f74b5f308e
+		summarizeBy: sum
+		sourceColumn: ID_Transaccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 4fa63912-bc00-430b-a809-ff6cc4e1e665
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 033d7293-a62d-464d-b32a-a55620c3fc20
+		summarizeBy: count
+		sourceColumn: Producto_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 061e579a-573e-4a40-b3ba-d5ef35ca577f
+		summarizeBy: count
+		sourceColumn: Cliente_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 47edc255-5f4b-408b-8218-d72f475d073d
+		summarizeBy: count
+		sourceColumn: Canal_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ubicacion_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f01ee4a4-7fd5-41a2-9a3e-e6c62af5d0fb
+		summarizeBy: count
+		sourceColumn: Ubicacion_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentroDistribucion_ID
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: beb3e35c-6aca-41da-8e57-0a275ba2bdbd
+		summarizeBy: none
+		sourceColumn: CentroDistribucion_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e018f98f-a8e3-442f-8181-b056d9c2fdce
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ventas
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 06bb892c-1476-4f36-95be-e15a51722ce1
+		summarizeBy: sum
+		sourceColumn: Ventas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Costo
+		dataType: double
+		sourceProviderType: float
+		lineageTag: a5250c9d-6c47-4a5d-8cd5-3452e7d6aa29
+		summarizeBy: sum
+		sourceColumn: Costo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Ventas = m
+		mode: directQuery
+		source =
+				let
+				  Origen = Sql.Databases("growup.database.windows.net"),
+				  #"Navegación 1" = Origen{[Name = "GrowUp"]}[Data],
+				  #"Navegación 2" = #"Navegación 1"{[Schema = "dbo", Item = "Fact_Ventas"]}[Data]
+				in
+				  #"Navegación 2"
+

@@ -8,23 +8,14 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["Calendar","Customer","Product","Sales","Territories","Medidas"]
+annotation PBI_QueryOrder = ["Dim_Calendario","Dim_Cliente","Dim_Producto","Fact_Ventas","Medidas"]
 
 annotation PBI_ProTooling = ["DevMode","WebModelingEdit","DaxQueryView_Desktop"]
 
-ref table Calendar
-ref table DateTableTemplate_6e7d68f2-9ca5-415a-a160-c6e70271441b
-ref table LocalDateTable_882d94e1-e7fb-4318-9a7a-0ad2be4f940e
-ref table LocalDateTable_251b3869-c5df-4293-bca8-98b327330787
-ref table Customer
-ref table LocalDateTable_8bfc8d9a-86e9-4282-86f9-c589b741d813
-ref table LocalDateTable_d9f061b0-b544-439c-b16d-53ac3ed3f9ab
-ref table Product
-ref table LocalDateTable_bf4e58c9-1326-419c-ae02-a48127dab655
-ref table Sales
-ref table LocalDateTable_10f530c6-3940-4e9b-8642-819a889c8a25
-ref table LocalDateTable_31bb12b0-f0c3-4771-9a1b-59020da650bb
-ref table Territories
+ref table Dim_Calendario
+ref table Dim_Cliente
+ref table Dim_Producto
+ref table Fact_Ventas
 ref table Medidas
 
 ref cultureInfo es-ES

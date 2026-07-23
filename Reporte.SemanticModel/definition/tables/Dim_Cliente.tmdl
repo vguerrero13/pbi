@@ -1,0 +1,68 @@
+table Dim_Cliente
+	lineageTag: f840cceb-038a-4843-b9aa-69e3bb30b2bf
+
+	column Cliente_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 36d82d9e-807c-4372-a52b-9f93e113690b
+		summarizeBy: count
+		sourceColumn: Cliente_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodigoCliente
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 59ed0ca7-a4ef-4970-934e-4bcc41b0de0a
+		summarizeBy: none
+		sourceColumn: CodigoCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCliente
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 62295c84-cf8d-44b3-bce1-90fb604c3750
+		summarizeBy: none
+		sourceColumn: NombreCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: bef3d5c3-b238-4943-a108-d67fced97da0
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column CanalVenta
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3cad93e2-c473-411f-947d-dee8b50e126b
+		summarizeBy: none
+		sourceColumn: CanalVenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column TamañoCliente
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 57ce9221-0c2b-4df2-8174-788c3f93cfbc
+		summarizeBy: none
+		sourceColumn: TamañoCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Cliente = m
+		mode: directQuery
+		source =
+				let
+				  Origen = Sql.Databases("growup.database.windows.net"),
+				  #"Navegación 1" = Origen{[Name = "GrowUp"]}[Data],
+				  #"Navegación 2" = #"Navegación 1"{[Schema = "dbo", Item = "Dim_Cliente"]}[Data]
+				in
+				  #"Navegación 2"
+
