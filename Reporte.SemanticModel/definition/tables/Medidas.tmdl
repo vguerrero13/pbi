@@ -6,21 +6,14 @@ table Medidas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column 'Columna 1'
-		dataType: string
-		lineageTag: 179e616a-6011-42a6-bf87-b86dd8721bb8
-		summarizeBy: none
-		sourceColumn: Columna 1
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Medidas = m
 		mode: import
 		source =
 				let
-				  Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Columna 1" = _t])
+				  Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Columna 1" = _t]),
+				    #"Columnas quitadas" = Table.RemoveColumns(Origen,{"Columna 1"})
 				in
-				  Origen
+				  #"Columnas quitadas"
 
 	annotation PBI_NavigationStepName = Navegación
 
